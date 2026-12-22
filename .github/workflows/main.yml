@@ -31,7 +31,7 @@ jobs:
         with:
           ref: main # otherwise would use the default branch, which is main right now, but that might change
       - name: Make directory with files for deploy
-        run:
+        run: |
           mkdir public
           cp ./src/* ./public/
       - name: Setup Pages
