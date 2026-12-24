@@ -20,6 +20,7 @@ concurrency:
 jobs:
   Deploy-Job:
     name: deploy
+    needs: Test-Job
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -43,3 +44,16 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5.0.1
+  Test-Job:
+    name: test
+    runs-on: ubuntu-slim
+    timeout-minutes: 2
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: main # otherwise would use the default branch, which is main right now, but that might change
+      - name: Test js file is the one used in script
+        run: | # fully aware this is uselessly complicated and I can just do a static grep (or an -exec flag instead of a pipe to head), just wanted to learn some more bash as well
+          jsFileName=$(find ./ -name '*.js' | head -n 1 | xargs -I replace basename replace)
+          find ./ -name '*.html' | head -n 1 | xargs -I file grep "<script src=\"$jsFileName\"" file
