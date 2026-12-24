@@ -29,6 +29,7 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           ref: main # otherwise would use the default branch, which is main right now, but that might change
+          persist-credentials: false
       - name: Make directory with files for deploy
         run: |
           mkdir public
