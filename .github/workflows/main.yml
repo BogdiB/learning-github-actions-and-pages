@@ -1,8 +1,6 @@
 name: Deploy
 
 on:
-  push:
-    branches: main
   workflow_dispatch:
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
@@ -58,9 +56,9 @@ jobs:
           jsFileName=$(find ./ -name '*.js' | head -n 1 | xargs -I replace basename replace)
           find ./ -name '*.html' | head -n 1 | xargs -I file grep "<script src=\"$jsFileName\"" file
       - name: Test through bash file
-        run: | # "1" as a script argument for the file means throw error
+        run: | # the number as a script argument for the file means throw error with that number (check file for more info)
           chmod +x ./normal-bash-script.sh
-          ./normal-bash-script.sh 1
+          ./normal-bash-script.sh 2
         continue-on-error: true
       - name: Test using make
         run: make
