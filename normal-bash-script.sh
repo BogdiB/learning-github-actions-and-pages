@@ -4,7 +4,7 @@ echo "This is the script: $0"
 if [ $# -gt 0 ] ; then
     echo "This is the number of inputs: $#"
     echo "This is the input: $1"
-    if [ $1 -eq 1] ; then
+    if (( $1 == 1 )) ; then # alternative [[ $1 -eq 1 ]]
         echo 'Intentional error'
         exit 1
     fi

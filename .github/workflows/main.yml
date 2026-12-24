@@ -58,7 +58,9 @@ jobs:
           jsFileName=$(find ./ -name '*.js' | head -n 1 | xargs -I replace basename replace)
           find ./ -name '*.html' | head -n 1 | xargs -I file grep "<script src=\"$jsFileName\"" file
       - name: Test through bash file
-        run: ./normal-bash-script.sh 1 # 1 means throw error
+        run: | # "1" as a script argument for the file means throw error
+          chmod +x ./normal-bash-script.sh
+          ./normal-bash-script.sh 1
         continue-on-error: true
       - name: Test using make
         run: make
